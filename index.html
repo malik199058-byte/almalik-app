@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الملك</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;background:#0b0b0b;color:#fff;padding:16px}
+.card{background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:16px;margin-bottom:14px}
+h1{text-align:center;color:#f5c542;margin:6px 0 2px}
+.sub{text-align:center;color:#aaa;font-size:13px;margin-bottom:14px}
+label{font-size:13px;color:#ccc;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;font-size:15px}
+button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px}
+.btn-gold{background:#f5c542;color:#000}
+.btn-dark{background:#222;color:#fff;border:1px solid #444}
+.btn-red{background:#c62828;color:#fff}
+.btn-green{background:#2e7d32;color:#fff}
+.btn-wa{background:#25D366;color:#000}
+.btn-small{width:auto;padding:7px 14px;margin:6px 4px 0 0;font-size:13px}
+.btn-edit{background:#1565c0;color:#fff}
+.btn-del2{background:#c62828;color:#fff}
+.hidden{display:none}
+.off{background:#c62828;padding:20px;border-radius:16px;text-align:center;font-weight:800}
+.small{font-size:12px;color:#999;text-align:center;margin-top:8px}
+.badge{display:inline-block;background:#f5c542;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
+table.report{width:100%;border-collapse:collapse;margin-top:10px;background:#fff;color:#000}
+table.report th,table.report td{border:1px solid #333;padding:8px;font-size:13px;text-align:right;color:#000}
+table.report th{background:#f5c542;color:#000}
+.pdf-head{text-align:center;color:#000;background:#fff;padding:10px}
+.pdf-head h2{margin:0;font-size:20px;color:#000}
+.pdf-head p{margin:4px 0;color:#333}
+.big-opt{padding:22px;font-size:19px}
+</style>
+</head>
+<body>
+<div id="offBox" class="off hidden">تم ايقاف التطبيق من قبل ادارة الملك<br><small>راجع الادارة</small></div>
+
+<!-- الواجهة الرئيسية - حقلين -->
+<div id="homeBox">
+<h1>👑 الملك</h1>
+<div class="sub">نظام تسجيل اعطال الشاحنات</div>
+<div class="card" style="border:2px solid #f5c542;text-align:center">
+<div class="badge">اهلا بيك - اختار</div>
+<button class="btn-gold big-opt" onclick="showRegister()">📝 تسجيل جديد</button>
+<div class="small">سائق جديد - سجل بياناتك مرة وحدة</div>
+<button class="btn-dark big-opt" onclick="showLoginCode()">🔑 دخول السائق عن طريق الكود</button>
+<div class="small">سائق مسجل - ادخل بالكود مالك</div>
+<button class="btn-dark" onclick="openAdmin()">اعدادات المدير ⚙️</button>
+</div>
+</div>
+
+<!-- تسجيل جديد -->
+<div id="registerBox" class="hidden">
+<h1>📝 تسجيل جديد</h1>
+<div class="sub">سجل بياناتك مرة وحدة</div>
+<div class="card">
+<label>الاسم الكامل *</label>
+<input id="regName" placeholder="مثال: مالك عبد الحسن">
+<label>رقم السيارة *</label>
+<input id="regCar" placeholder="مثال: 12345 - بصرة">
+<label>رقم تلفون السائق</label>
+<input id="regPhone" placeholder="0780...">
+<label>نوع السيارة</label>
+<input id="regType" placeholder="تريلة / قلاب">
+<label>اسم الشركة</label>
+<input id="regCompany" placeholder="الملك">
+<label>اختار كود الدخول الخاص بيك *</label>
+<input id="regCode" placeholder="مثال: 5566 - احفظه راح تدخل بيه">
+</div>
+<button class="btn-gold" onclick="doRegister()">تسجيل وحفظ ✅</button>
+<button class="btn-dark" onclick="backHome()">رجوع</button>
+</div>
+
+<!-- دخول بالكود -->
+<div id="loginCodeBox" class="hidden">
+<h1>🔑 دخول السائق</h1>
+<div class="sub">ادخل بالكود اللي سجلت بيه</div>
+<div class="card">
+<label>كود السائق *</label>
+<input id="loginCode" placeholder="اكتب الكود مالك">
+</div>
+<button class="btn-gold" onclick="doLoginCode()">دخول للتطبيق</button>
+<button class="btn-dark" onclick="backHome()">رجوع</button>
+<div class="small">اذا نسيت الكود راجع المدير - او سجل من جديد</div>
+</div>
+
+<!-- واجهة السائق -->
+<div id="appBox" class="hidden">
+<h1>👑 الملك</h1>
+<div class="sub" id="welcome"></div>
+<div class="card">
+<div class="badge">اضافة عطل جديد</div>
+<label>نوع العطل</label>
+<select id="faultType"><option>عطل محرك</option><option>عطل كهرباء</option><option>عطل بريك</option><option>عطل تاير</option><option>عطل هيدروليك</option><option>اخرى</option></select>
+<label>وصف العطل</label>
+<textarea id="faultDesc" rows="3" placeholder="اشرح العطل..."></textarea>
+<button class="btn-gold" onclick="sendFault()">ارسال العطل ✅</button>
+</div>
+<div class="card">
+<h3 style="margin:0">📋 الاعطال المسجلة - عرض فقط</h3>
+<div class="small" style="text-align:right">تقدر تشوف الاعطال، بس ما تقدر تحذف او تعدل</div>
+<div id="driverFaultList"></div>
+</div>
+<button class="btn-dark" onclick="logout()">خروج</button>
+</div>
+
+<!-- المدير -->
+<div id="adminBox" class="hidden">
+<h1>اعدادات المدير</h1>
+<div class="card">
+<label>كلمة سر المدير</label>
+<input id="adminPass" type="password" placeholder="الافتراضي: 1234">
+<button class="btn-gold" onclick="checkAdmin()">دخول المدير</button>
+</div>
+<div id="adminPanel" class="hidden">
+<div class="card">
+<h3 style="margin:0">حالة التطبيق</h3>
+<button class="btn-red" onclick="setApp(false)">⛔ ايقاف التطبيق للكل</button>
+<button class="btn-green" onclick="setApp(true)">✅ تشغيل التطبيق للكل</button>
+</div>
+<div class="card">
+<h3 style="margin:0">📋 لوحة الاعطال - المدير فقط</h3>
+<div id="pdfArea">
+<div class="pdf-head"><h2>👑 شركة الملك - تقرير الاعطال</h2><p id="reportDate"></p><p>عدد الاعطال: <span id="reportCount">0</span></p><hr></div>
+<div id="adminFaultList"></div>
+</div>
+<div style="display:flex;gap:10px">
+<button class="btn-gold" onclick="downloadPDF()" style="flex:1">📄 تحميل ملف PDF</button>
+<button class="btn-wa" onclick="sendWhatsApp()" style="flex:1">💬 ارسال واتساب</button>
+</div>
+<button class="btn-red" onclick="clearAllFaults()">حذف كل الاعطال 🗑️</button>
+</div>
+<div class="card">
+<h3 style="margin:0">السواق المسجلين</h3>
+<div id="driversList"></div>
+</div>
+<button class="btn-dark" onclick="backHome()">رجوع</button>
+</div>
+</div>
+
+<script>
+function hideAll(){ ['homeBox','registerBox','loginCodeBox','appBox','adminBox'].forEach(id=>document.getElementById(id).classList.add('hidden')); }
+function backHome(){ hideAll(); document.getElementById('homeBox').classList.remove('hidden'); checkApp(); }
+function showRegister(){ hideAll(); document.getElementById('registerBox').classList.remove('hidden'); }
+function showLoginCode(){ hideAll(); document.getElementById('loginCodeBox').classList.remove('hidden'); }
+function checkApp(){
+  if(localStorage.getItem('almalik_on')==='false'){ document.getElementById('offBox').classList.remove('hidden'); document.getElementById('homeBox').classList.add('hidden'); return false; }
+  document.getElementById('offBox').classList.add('hidden'); return true;
+}
+function getDrivers(){ return JSON.parse(localStorage.getItem('almalik_drivers')||'[]'); }
+function doRegister(){
+  let name=document.getElementById('regName').value.trim();
+  let car=document.getElementById('regCar').value.trim();
+  let phone=document.getElementById('regPhone').value.trim();
+  let type=document.getElementById('regType').value.trim();
+  let comp=document.getElementById('regCompany').value.trim();
+  let code=document.getElementById('regCode').value.trim();
+  if(!name||!car||!code){ alert('اكتب الاسم ورقم السيارة والكود'); return; }
+  let drivers=getDrivers();
+  if(drivers.find(d=>d.code===code)){ alert('هذا الكود مستخدم، اختار كود ثاني'); return; }
+  drivers.push({name,car,phone,type,comp,code});
+  localStorage.setItem('almalik_drivers',JSON.stringify(drivers));
+  localStorage.setItem('almalik_user',JSON.stringify({name,car,code}));
+  alert('تم التسجيل بنجاح ✅\nكودك هو: '+code+'\nاحفظه راح تدخل بيه بعدين');
+  showApp(name,car);
+}
+function doLoginCode(){
+  let code=document.getElementById('loginCode').value.trim();
+  if(!code){ alert('اكتب الكود'); return; }
+  // كود المدير الافتراضي للتجربة
+  if(code==='1234'){
+    let drivers=getDrivers();
+    if(drivers.length){ let d=drivers[0]; localStorage.setItem('almalik_user',JSON.stringify({name:d.name,car:d.car,code})); showApp(d.name,d.car); return; }
+    // اذا ماكو سواق مسجلين بعد، ادخل كضيف
+    localStorage.setItem('almalik_user',JSON.stringify({name:'سائق تجريبي',car:'-',code})); showApp('سائق تجريبي','-'); return;
+  }
+  let drivers=getDrivers();
+  let found=drivers.find(d=>d.code===code);
+  if(!found){ alert('الكود غلط - اذا ما مسجل سوي تسجيل جديد'); return; }
+  localStorage.setItem('almalik_user',JSON.stringify({name:found.name,car:found.car,code}));
+  showApp(found.name,found.car);
+}
+function showApp(name,car){ hideAll(); document.getElementById('appBox').classList.remove('hidden'); document.getElementById('welcome').innerText=name+' | '+car; renderDriverList(); }
+function logout(){ localStorage.removeItem('almalik_user'); backHome(); }
+function sendFault(){
+  let t=document.getElementById('faultType').value; let d=document.getElementById('faultDesc').value;
+  let u=JSON.parse(localStorage.getItem('almalik_user')||'{}');
+  let all=JSON.parse(localStorage.getItem('almalik_faults')||'[]');
+  all.unshift({name:u.name,car:u.car,type:t,desc:d,time:new Date().toLocaleString('ar-IQ')});
+  localStorage.setItem('almalik_faults',JSON.stringify(all)); document.getElementById('faultDesc').value=''; renderDriverList(); alert('تم ارسال العطل ✅');
+}
+function renderDriverList(){
+  let all=JSON.parse(localStorage.getItem('almalik_faults')||'[]');
+  if(!all.length){ document.getElementById('driverFaultList').innerHTML='<p style="color:#999">لا توجد اعطال بعد</p>'; return; }
+  let h=`<table class="report"><tr><th>#</th><th>السائق</th><th>السيارة</th><th>نوع العطل</th><th>الوصف</th><th>الوقت</th></tr>`;
+  all.forEach((f,i)=>{ h+=`<tr><td>${i+1}</td><td>${f.name}</td><td>${f.car}</td><td>${f.type}</td><td>${f.desc||''}</td><td>${f.time}</td></tr>`; });
+  h+=`</table>`;
+  document.getElementById('driverFaultList').innerHTML=h;
+}
+function renderAdminList(){
+  let all=JSON.parse(localStorage.getItem('almalik_faults')||'[]');
+  document.getElementById('reportDate').innerText='التاريخ: '+new Date().toLocaleString('ar-IQ');
+  document.getElementById('reportCount').innerText=all.length;
+  if(!all.length){ document.getElementById('adminFaultList').innerHTML='<p style="color:#999">لا توجد اعطال بعد</p>'; return; }
+  let table=`<table class="report"><tr><th>#</th><th>السائق</th><th>السيارة</th><th>نوع العطل</th><th>الوصف</th><th>الوقت</th><th>تحكم</th></tr>`;
+  all.forEach((f,i)=>{ table+=`<tr><td>${i+1}</td><td>${f.name}</td><td>${f.car}</td><td>${f.type}</td><td>${f.desc||''}</td><td>${f.time}</td><td><button class="btn-small btn-edit" onclick="editFault(${i})">تعديل</button><button class="btn-small btn-del2" onclick="deleteFault(${i})">حذف</button></td></tr>`; });
+  table+=`</table>`;
+  document.getElementById('adminFaultList').innerHTML=table;
+}
+function renderDriversList(){
+  let drivers=getDrivers();
+  if(!drivers.length){ document.getElementById('driversList').innerHTML='<p style="color:#999">لا يوجد سواق مسجلين بعد</p>'; return; }
+  document.getElementById('driversList').innerHTML=drivers.map((d,i)=>`<div style="border-bottom:1px solid #333;padding:8px 0"><b>${d.name}</b> - ${d.car} - كود: ${d.code} - ${d.phone||''}<br><button class="btn-small btn-del2" onclick="deleteDriver(${i})">حذف السائق</button></div>`).join('');
+}
+function deleteDriver(i){ if(!confirm('تحذف هذا السائق؟')) return; let d=getDrivers(); d.splice(i,1); localStorage.setItem('almalik_drivers',JSON.stringify(d)); renderDriversList(); }
+function downloadPDF(){
+  let all=JSON.parse(localStorage.getItem('almalik_faults')||'[]');
+  if(!all.length){ alert('لا توجد اعطال للتحميل'); return; }
+  let el=document.getElementById('pdfArea');
+  let opt={margin:10, filename:'تقرير-اعطال-الملك.pdf', image:{type:'jpeg',quality:0.98}, html2canvas:{scale:2,useCORS:true}, jsPDF:{unit:'mm',format:'a4',orientation:'landscape'}};
+  html2pdf().set(opt).from(el).save().then(()=>alert('تم تحميل ملف PDF ✅'));
+}
+function sendWhatsApp(){
+  let all=JSON.parse(localStorage.getItem('almalik_faults')||'[]');
+  if(!all.length){ alert('لا توجد اعطال'); return; }
+  let txt='👑 تقرير اعطال الملك%0Aعدد الاعطال: '+all.length+'%0A%0A';
+  all.forEach((f,i)=>{ txt+=(i+1)+'- '+f.name+' | '+f.car+' | '+f.type+' | '+(f.desc||'')+'%0A'; });
+  downloadPDF();
+  setTimeout(()=>{ window.open('https://wa.me/?text='+txt,'_blank'); },800);
+}
+function deleteFault(i){ if(!confirm('متأكد تحذف؟')) return; let all=JSON.parse(localStorage.getItem('almalik_faults')||'[]'); all.splice(i,1); localStorage.setItem('almalik_faults',JSON.stringify(all)); renderAdminList(); }
+function editFault(i){
+  let all=JSON.parse(localStorage.getItem('almalik_faults')||'[]'); let f=all[i];
+  let nd=prompt('عدل وصف العطل:', f.desc||''); if(nd===null) return;
+  let nt=prompt('عدل نوع العطل:', f.type||''); if(nt===null) return;
+  f.desc=nd; f.type=nt; all[i]=f; localStorage.setItem('almalik_faults',JSON.stringify(all)); renderAdminList();
+}
+function clearAllFaults(){ if(!confirm('تحذف كل الاعطال؟')) return; localStorage.removeItem('almalik_faults'); renderAdminList(); }
+function openAdmin(){ hideAll(); document.getElementById('adminBox').classList.remove('hidden'); }
+function checkAdmin(){ if(document.getElementById('adminPass').value==='1234'){ document.getElementById('adminPanel').classList.remove('hidden'); renderAdminList(); renderDriversList(); } else alert('كلمة السر غلط'); }
+function setApp(on){ localStorage.setItem('almalik_on',on?'true':'false'); alert(on?'تم تشغيل التطبيق':'تم ايقاف التطبيق'); checkApp(); if(on) backHome(); }
+checkApp();
+let saved=JSON.parse(localStorage.getItem('almalik_user')||'null');
+if(saved && checkApp()) showApp(saved.name,saved.car);
+</script>
+</body>
+</html>
