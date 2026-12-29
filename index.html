@@ -3,153 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>المالك - تطبيق كامل</title>
-<meta name="theme-color" content="#0f172a">
+<title>ALMALIK 👑 - نظام إدارة متكامل</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
-*{box-sizing:border-box;font-family:system-ui,Tahoma}body{margin:0;background:#0f172a;color:#fff}
-header{background:#1e293b;padding:14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-header b{font-size:20px}header b span{color:#22c55e}
-.card{background:#1e293b;margin:12px;border-radius:16px;padding:14px}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;margin:6px 0;outline:none}
-button{background:#22c55e;color:#000;border:none;padding:12px;border-radius:10px;font-weight:800;width:100%;margin:5px 0;cursor:pointer}
-button.sec{background:#334155;color:#fff}button.red{background:#ef4444;color:#fff}button.blue{background:#3b82f6;color:#fff}
-.tabs{display:flex;gap:6px;padding:0 12px;flex-wrap:wrap}.tabs button{flex:1;padding:10px;font-size:13px;background:#1e293b;color:#cbd5e1}.tabs button.on{background:#22c55e;color:#000}
-.item{background:#0f172a;padding:12px;border-radius:12px;margin:8px 0;border-right:4px solid #22c55e}
-.item.warn{border-color:#f59e0b}.item.done{border-color:#22c55e}.item.bad{border-color:#ef4444}
-.row{display:flex;gap:8px}.row>*{flex:1}.small{color:#94a3b8;font-size:12px}.big{font-size:26px;font-weight:900}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0f172a;padding:14px;border-radius:12px;text-align:center}
-.hidden{display:none!important}.badge{background:#22c55e;color:#000;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800}
-img{max-width:100%;border-radius:10px;margin-top:6px}
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma}body{margin:0;background:#05070f;color:#fff;min-height:100vh}
+.top{background:linear-gradient(135deg,#0f172a,#1e293b);padding:16px 14px 22px;border-bottom:2px solid #facc15;position:sticky;top:0;z-index:20}
+.logo{font-size:26px;font-weight:900}.logo span{color:#facc15}.sub{color:#94a3b8;font-size:12px}
+.hero{margin:14px;background:linear-gradient(135deg,#facc15,#f59e0b);color:#000;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(250,204,21,.35)}
+.hero h1{margin:0;font-size:24px}.hero p{margin:6px 0 0;opacity:.8}
+.card{background:#111827;border:1px solid #1f2937;margin:12px;border-radius:20px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #374151;background:#05070f;color:#fff;margin:7px 0;font-size:15px;outline:none}
+input:focus{border-color:#facc15}
+button{background:linear-gradient(135deg,#facc15,#f59e0b);color:#000;border:none;padding:14px;border-radius:12px;font-weight:900;width:100%;margin:6px 0;cursor:pointer;font-size:15px}
+button.sec{background:#1f2937;color:#fff;border:1px solid #374151}button.red{background:#ef4444;color:#fff}button.green{background:#22c55e}
+.tabs{display:flex;gap:6px;padding:0 12px;overflow:auto}.tabs button{flex:1;min-width:70px;padding:11px 6px;font-size:13px;background:#111827;color:#cbd5e1;border:1px solid #1f2937}.tabs button.on{background:#facc15;color:#000;border-color:#facc15}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#05070f;border:1px solid #1f2937;padding:16px;border-radius:16px;text-align:center}.stat b{font-size:26px;color:#facc15}.stat span{color:#94a3b8;font-size:12px}
+.item{background:#05070f;border:1px solid #1f2937;padding:13px;border-radius:14px;margin:9px 0;border-right:5px solid #facc15}
+.item.done{border-right-color:#22c55e}.item.bad{border-right-color:#ef4444}.item.warn{border-right-color:#f59e0b}
+.row{display:flex;gap:7px}.row>*{flex:1}.small{color:#94a3b8;font-size:12px}.badge{background:#facc15;color:#000;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:900}
+.hidden{display:none!important}img{max-width:100%;border-radius:12px;margin-top:8px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}.menu div{background:#05070f;border:1px solid #1f2937;padding:18px 10px;border-radius:16px;text-align:center;cursor:pointer}.menu div b{display:block;font-size:15px}.menu div span{font-size:28px}
 </style>
 </head>
 <body>
-<div id="login">
-<header><b>المالك <span>ALMALIK</span></b><small>تطبيق كامل</small></header>
-<div class="card"><h2>دخول</h2><p class="small">رقم تلفون + كلمة سر</p>
-<input id="phone" placeholder="رقم التلفون - مثال 07700000000">
-<input id="pass" type="password" placeholder="كلمة السر">
-<button onclick="login()">دخول 🔓</button>
-<p class="small">مدير تجريبي: 07700000000 / 1234<br>سايق تجريبي: 07800000000 / 1234</p>
-<p id="loginErr" style="color:#f87171"></p></div>
+<div id="loginPage">
+<div class="top"><div class="logo">👑 المالك <span>ALMALIK</span></div><div class="sub">نظام إدارة الأعطال والمشتركين - النسخة الاحترافية V2</div></div>
+<div class="hero"><h1>أهلاً بيك مالك 👑</h1><p>كل شغلك بمكان واحد - أعطال، سواق، مشتركين، فواتير، أرباح</p></div>
+<div class="card"><h2 style="margin:0">🔐 تسجيل الدخول</h2><p class="small">رقم التلفون + كلمة السر</p>
+<input id="phone" inputmode="numeric" placeholder="07700000000" value="07700000000">
+<input id="pass" type="password" placeholder="كلمة السر" value="1234">
+<button onclick="doLogin()">دخول للنظام 🚀</button>
+<p id="err" style="color:#f87171;text-align:center"></p>
+<div style="background:#05070f;padding:12px;border-radius:12px;text-align:center" class="small">مدير: 07700000000 / 1234<br>سايق: 07800000000 / 1234<br><b style="color:#facc15">اذا ما دخل، دوس دخول مرة ثانية</b></div></div>
 </div>
 
-<div id="app" class="hidden">
-<header><b>المالك <span>APP</span></b><div><span id="userName" class="badge">مدير</span> <button onclick="logout()" style="width:auto;padding:6px 12px" class="sec">خروج</button></div></header>
-<div class="card" style="background:#7f1d1d" id="stopBanner" class="hidden"><b>⛔ التطبيق متوقف من المدير</b><p class="small">تواصل مع المدير</p></div>
-<div class="tabs">
-<button id="t1" class="on" onclick="show('dash')">لوحة</button>
-<button id="t2" onclick="show('faults')">الأعطال</button>
-<button id="t3" onclick="show('subs')">المشتركين</button>
-<button id="t4" onclick="show('drivers')">السواق</button>
-<button id="t5" onclick="show('settings')">الإعدادات</button>
-</div>
+<div id="appPage" class="hidden">
+<div class="top"><div style="display:flex;justify-content:space-between;align-items:center"><div class="logo">👑 ALMALIK</div><button onclick="doLogout()" style="width:auto;padding:8px 14px" class="sec">خروج</button></div><div class="sub" id="who">مدير</div></div>
+<div id="stopBar" class="hidden" style="background:#ef4444;padding:12px;text-align:center;font-weight:900">⛔ التطبيق متوقف من المدير</div>
 
-<div id="dash">
+<div id="p-dash">
+<div class="hero"><h1 id="hello">لوحة المدير</h1><p id="todayDate"></p></div>
 <div class="card"><div class="grid">
-<div class="stat"><div class="big" id="cFault">0</div><div class="small">عطل اليوم</div></div>
-<div class="stat"><div class="big" id="cDone">0</div><div class="small">تم إصلاحه</div></div>
-<div class="stat"><div class="big" id="cSub">0</div><div class="small">مشترك</div></div>
-<div class="stat"><div class="big" id="cUnpaid">0</div><div class="small">غير مدفوع</div></div>
+<div class="stat"><b id="c1">0</b><br><span>إجمالي الأعطال</span></div>
+<div class="stat"><b id="c2">0</b><br><span>تم إصلاحه</span></div>
+<div class="stat"><b id="c3">0</b><br><span>مشترك</span></div>
+<div class="stat"><b id="c4">0</b><br><span>غير مدفوع</span></div>
 </div></div>
-<div class="card"><h3>أخر الأعطال</h3><div id="dashFaults"></div></div>
+<div class="card"><div class="menu">
+<div onclick="go('faults')"><span>🚨</span><b>الأعطال</b></div>
+<div onclick="go('subs')"><span>👥</span><b>المشتركين</b></div>
+<div onclick="go('drivers')"><span>🚛</span><b>السواق</b></div>
+<div onclick="go('settings')"><span>⚙️</span><b>الإعدادات</b></div>
+</div></div>
+<div class="card"><h3>🔥 آخر الأعطال</h3><div id="dashList"></div></div>
 </div>
 
-<div id="faults" class="hidden">
-<div class="card"><h3>➕ إضافة عطل جديد</h3>
-<input id="fName" placeholder="اسم صاحب العطل">
-<input id="fPhone" placeholder="رقم التلفون">
-<input id="fArea" placeholder="المنطقة - سوق الشيوخ / ...">
-<select id="fType"><option>كهرباء</option><option>ماء</option><option>مجاري</option><option>أخرى</option></select>
-<textarea id="fDesc" placeholder="وصف العطل..."></textarea>
-<input id="fImg" type="file" accept="image/*">
+<div id="p-faults" class="hidden">
+<div class="tabs"><button onclick="go('dash')">⬅ رجوع</button><button class="on">الأعطال</button></div>
+<div class="card"><h3>➕ عطل جديد</h3>
+<input id="fName" placeholder="اسم صاحب العطل"><input id="fPhone" placeholder="رقم التلفون">
+<input id="fArea" placeholder="المنطقة"><select id="fType"><option>كهرباء</option><option>ماء</option><option>مجاري</option><option>انترنت</option><option>أخرى</option></select>
+<textarea id="fDesc" placeholder="وصف العطل..."></textarea><input id="fImg" type="file" accept="image/*">
 <button onclick="addFault()">إرسال العطل 🚨</button></div>
-<div class="card"><input id="searchFault" placeholder="🔍 بحث بالاسم أو المنطقة..." oninput="render()">
-<div id="faultList"></div></div>
+<div class="card"><input id="sf" placeholder="🔍 بحث..." oninput="render()"><div id="faultList"></div></div>
 </div>
 
-<div id="subs" class="hidden">
-<div class="card"><h3>➕ إضافة مشترك</h3>
-<input id="sName" placeholder="اسم المشترك"><input id="sPhone" placeholder="رقم التلفون">
-<input id="sArea" placeholder="المنطقة"><input id="sMeter" placeholder="رقم العداد">
-<input id="sBill" type="number" placeholder="مبلغ الفاتورة">
-<button onclick="addSub()">حفظ المشترك</button></div>
-<div class="card"><input id="searchSub" placeholder="🔍 بحث مشترك..." oninput="render()"><div id="subList"></div></div>
+<div id="p-subs" class="hidden">
+<div class="tabs"><button onclick="go('dash')">⬅ رجوع</button><button class="on">المشتركين</button></div>
+<div class="card"><h3>➕ مشترك جديد</h3><input id="sName" placeholder="الاسم"><input id="sPhone" placeholder="رقم التلفون"><input id="sArea" placeholder="المنطقة"><input id="sBill" type="number" placeholder="مبلغ الفاتورة"><button onclick="addSub()">حفظ المشترك ✅</button></div>
+<div class="card"><input id="ss" placeholder="🔍 بحث مشترك..." oninput="render()"><div id="subList"></div></div>
 </div>
 
-<div id="drivers" class="hidden">
-<div class="card"><h3>➕ إضافة سايق</h3>
-<input id="dName" placeholder="اسم السايق"><input id="dPhone" placeholder="رقم التلفون - هو اسم الدخول">
-<input id="dPass" placeholder="كلمة السر للسايق"><button onclick="addDriver()">حفظ السايق</button></div>
+<div id="p-drivers" class="hidden">
+<div class="tabs"><button onclick="go('dash')">⬅ رجوع</button><button class="on">السواق</button></div>
+<div class="card"><h3>➕ سايق جديد</h3><input id="dName" placeholder="اسم السايق"><input id="dPhone" placeholder="رقم التلفون"><input id="dPass" placeholder="كلمة السر"><button onclick="addDriver()">حفظ السايق</button></div>
 <div class="card"><div id="driverList"></div></div>
 </div>
 
-<div id="settings" class="hidden">
-<div class="card"><h3>⚙️ تحكم المدير</h3>
-<p class="small">هذا القسم للمدير فقط</p>
-<button class="red" onclick="toggleStop(true)">⛔ إيقاف التطبيق للكل</button>
-<button onclick="toggleStop(false)">✅ تشغيل التطبيق للكل</button>
-<button class="sec" onclick="exportData()">📤 تصدير البيانات / طباعة</button>
-<p class="small">الحالة الحالية: <b id="stopStatus">شغال</b></p></div>
-<div class="card"><h3>تغيير كلمة سر المدير</h3><input id="newPass" placeholder="كلمة سر جديدة"><button class="blue" onclick="changePass()">حفظ كلمة السر</button></div>
+<div id="p-settings" class="hidden">
+<div class="tabs"><button onclick="go('dash')">⬅ رجوع</button><button class="on">الإعدادات</button></div>
+<div class="card"><h3>⚙️ تحكم المدير</h3><button class="red" onclick="setStop(true)">⛔ إيقاف للكل</button><button onclick="setStop(false)">✅ تشغيل للكل</button><p class="small">الحالة: <b id="stopTxt">شغال</b></p><button class="sec" onclick="printReport()">🖨️ طباعة تقرير</button></div>
 </div>
 </div>
 
 <script>
-const firebaseConfig={apiKey:"AIzaSyAlOo8kPZfxXKQ0UUL8qMoHTe8LazT4p8M",authDomain:"almalik-faults.firebaseapp.com",databaseURL:"https://almalik-faults-default-rtdb.firebaseio.com",projectId:"almalik-faults",storageBucket:"almalik-faults.firebasestorage.app",messagingSenderId:"838773139625",appId:"1:838773139625:web:d1ff202cd477005a12a1b8"};
-firebase.initializeApp(firebaseConfig);
-const db=firebase.database();
-let faults={},subs={},drivers={},settings={stopped:false},me=null;
-let users={ "07700000000":{name:"المالك - مدير",pass:"1234",role:"admin"}, "07800000000":{name:"سايق تجريبي",pass:"1234",role:"driver"} };
-
+// دخول محلي - يشتغل حتى بدون Firebase
+let users={"07700000000":{name:"مالك عبد الحسن - المدير",pass:"1234",role:"admin"},"07800000000":{name:"سايق",pass:"1234",role:"driver"}};
+let me=null, faults={}, subs={}, drivers={}, stopped=false;
+try{let s=localStorage.getItem('almalik_me'); if(s){me=JSON.parse(s);}}catch(e){}
+function showApp(){document.getElementById('loginPage').classList.add('hidden');document.getElementById('appPage').classList.remove('hidden');document.getElementById('who').innerText=me.name;document.getElementById('hello').innerText='هلا '+me.name;document.getElementById('todayDate').innerText=new Date().toLocaleDateString('ar-IQ',{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
+if(me) showApp();
+function doLogin(){
+ let p=document.getElementById('phone').value.trim().replace(/\s/g,'');
+ let pw=document.getElementById('pass').value.trim();
+ // دمج سواق Firebase اذا موجودين
+ if(drivers[p]) users[p]=drivers[p];
+ let u=users[p];
+ if(u && String(u.pass)===String(pw) && u.active!==false){ me={phone:p,name:u.name,role:u.role}; localStorage.setItem('almalik_me',JSON.stringify(me)); showApp(); render(); }
+ else{ document.getElementById('err').innerText='❌ رقم أو كلمة سر غلط - تأكد 07700000000 / 1234'; }
+}
+function doLogout(){localStorage.removeItem('almalik_me');location.reload();}
+function go(id){['dash','faults','subs','drivers','settings'].forEach(x=>document.getElementById('p-'+x).classList.add('hidden'));document.getElementById('p-'+id).classList.remove('hidden');window.scrollTo(0,0);}
+// Firebase - للمزامنة فقط، مو للدخول
+try{
+const cfg={apiKey:"AIzaSyAlOo8kPZfxXKQ0UUL8qMoHTe8LazT4p8M",authDomain:"almalik-faults.firebaseapp.com",databaseURL:"https://almalik-faults-default-rtdb.firebaseio.com",projectId:"almalik-faults",storageBucket:"almalik-faults.firebasestorage.app",messagingSenderId:"838773139625",appId:"1:838773139625:web:d1ff202cd477005a12a1b8"};
+firebase.initializeApp(cfg); let db=firebase.database();
+window._db=db;
 db.ref('almalik_app/faults').on('value',s=>{faults=s.val()||{};render()});
 db.ref('almalik_app/subs').on('value',s=>{subs=s.val()||{};render()});
-db.ref('almalik_app/drivers').on('value',s=>{drivers=s.val()||{}; if(Object.keys(drivers).length){Object.keys(drivers).forEach(p=>{users[p]=drivers[p]})} render()});
-db.ref('almalik_app/settings').on('value',s=>{settings=s.val()||{stopped:false}; document.getElementById('stopStatus').innerText=settings.stopped?'متوقف ⛔':'شغال ✅'; document.getElementById('stopBanner').style.display=settings.stopped?'block':'none'; render()});
-
-function login(){
- let p=document.getElementById('phone').value.trim(), pw=document.getElementById('pass').value.trim();
- let u=users[p];
- if(u && u.pass===pw){ me={phone:p,...u}; localStorage.setItem('almalik_user',JSON.stringify(me));
-  document.getElementById('login').classList.add('hidden'); document.getElementById('app').classList.remove('hidden');
-  document.getElementById('userName').innerText=me.name+' - '+(me.role==='admin'?'مدير':'سايق');
-  if(me.role!=='admin'){ document.getElementById('t5').style.display='none'; }
-  render();
- } else document.getElementById('loginErr').innerText='رقم أو كلمة سر غلط!';
-}
-function logout(){localStorage.removeItem('almalik_user'); location.reload();}
-let saved=localStorage.getItem('almalik_user'); if(saved){ me=JSON.parse(saved); document.getElementById('login').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); document.getElementById('userName').innerText=me.name; if(me.role!=='admin') document.getElementById('t5').style.display='none'; }
-
-function show(id){ ['dash','faults','subs','drivers','settings'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden');
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on')); let map={dash:'t1',faults:'t2',subs:'t3',drivers:'t4',settings:'t5'}; document.getElementById(map[id]).classList.add('on'); }
-
+db.ref('almalik_app/drivers').on('value',s=>{drivers=s.val()||{};Object.keys(drivers).forEach(k=>users[k]=drivers[k]);render()});
+db.ref('almalik_app/settings/stopped').on('value',s=>{stopped=s.val()||false;document.getElementById('stopTxt').innerText=stopped?'متوقف':'شغال';document.getElementById('stopBar').classList.toggle('hidden',!stopped);});
+}catch(e){console.log('firebase offline',e)}
 function addFault(){
- if(settings.stopped && me.role!=='admin'){alert('التطبيق متوقف من المدير');return;}
- let f={name:document.getElementById('fName').value,phone:document.getElementById('fPhone').value,area:document.getElementById('fArea').value,type:document.getElementById('fType').value,desc:document.getElementById('fDesc').value,status:'جديد',date:new Date().toLocaleString('ar-IQ'),by:me.name,img:''};
+ if(stopped && me.role!=='admin'){alert('متوقف من المدير');return;}
+ let f={name:document.getElementById('fName').value||'بدون اسم',phone:document.getElementById('fPhone').value,area:document.getElementById('fArea').value,type:document.getElementById('fType').value,desc:document.getElementById('fDesc').value,status:'جديد',date:new Date().toLocaleString('ar-IQ'),by:me?me.name:'',img:''};
  let file=document.getElementById('fImg').files[0];
- if(file){ let r=new FileReader(); r.onload=e=>{f.img=e.target.result; db.ref('almalik_app/faults').push(f); alert('تم إرسال العطل ✅');}; r.readAsDataURL(file); }
- else{ db.ref('almalik_app/faults').push(f); alert('تم إرسال العطل ✅'); }
+ let save=()=>{ if(window._db) window._db.ref('almalik_app/faults').push(f); else{let k='f'+Date.now();faults[k]=f;} alert('✅ تم إرسال العطل'); render(); };
+ if(file){let r=new FileReader();r.onload=e=>{f.img=e.target.result;save();};r.readAsDataURL(file);} else save();
  ['fName','fPhone','fArea','fDesc'].forEach(i=>document.getElementById(i).value='');
 }
-function setFault(id,status){ db.ref('almalik_app/faults/'+id+'/status').set(status); }
-function delFault(id){ if(confirm('متأكد حذف؟')) db.ref('almalik_app/faults/'+id).remove(); }
-function addSub(){ let s={name:document.getElementById('sName').value,phone:document.getElementById('sPhone').value,area:document.getElementById('sArea').value,meter:document.getElementById('sMeter').value,bill:document.getElementById('sBill').value,paid:false,date:new Date().toLocaleDateString('ar-IQ')}; db.ref('almalik_app/subs').push(s); alert('تم حفظ المشترك ✅'); }
-function togglePaid(id){ db.ref('almalik_app/subs/'+id+'/paid').set(!subs[id].paid); }
-function delSub(id){ if(confirm('حذف المشترك؟')) db.ref('almalik_app/subs/'+id).remove(); }
-function addDriver(){ let p=document.getElementById('dPhone').value.trim(); let d={name:document.getElementById('dName').value,phone:p,pass:document.getElementById('dPass').value,role:'driver',active:true}; db.ref('almalik_app/drivers/'+p).set(d); users[p]=d; alert('تم إضافة السايق ✅'); }
-function toggleDriver(p){ db.ref('almalik_app/drivers/'+p+'/active').set(!drivers[p].active); }
-function toggleStop(v){ if(me.role!=='admin'){alert('للمدير فقط');return;} db.ref('almalik_app/settings/stopped').set(v); alert(v?'تم إيقاف التطبيق للكل ⛔':'تم تشغيل التطبيق ✅'); }
-function changePass(){ let np=document.getElementById('newPass').value; if(!np) return; users[me.phone].pass=np; alert('تم تغيير كلمة السر: '+np); }
-function exportData(){ let txt='تقرير المالك\n\nأعطال:\n'+Object.values(faults).map(f=>f.name+' - '+f.area+' - '+f.status).join('\n')+'\n\nمشتركين:\n'+Object.values(subs).map(s=>s.name+' - '+(s.paid?'مدفوع':'غير مدفوع')).join('\n'); let w=window.open(''); w.document.write('<pre dir=rtl>'+txt+'</pre>'); w.print(); }
-
+function setF(id,st){ if(window._db) window._db.ref('almalik_app/faults/'+id+'/status').set(st); else{faults[id].status=st;render();} }
+function delF(id){ if(confirm('حذف؟')){ if(window._db) window._db.ref('almalik_app/faults/'+id).remove(); else{delete faults[id];render();} } }
+function addSub(){ let s={name:document.getElementById('sName').value,phone:document.getElementById('sPhone').value,area:document.getElementById('sArea').value,bill:document.getElementById('sBill').value,paid:false}; if(window._db) window._db.ref('almalik_app/subs').push(s); else subs['s'+Date.now()]=s; alert('✅ تم حفظ المشترك'); render(); }
+function togPaid(id){ let v=!subs[id].paid; if(window._db) window._db.ref('almalik_app/subs/'+id+'/paid').set(v); else{subs[id].paid=v;render();} }
+function addDriver(){ let p=document.getElementById('dPhone').value.trim(); let d={name:document.getElementById('dName').value,phone:p,pass:document.getElementById('dPass').value,role:'driver',active:true}; if(window._db) window._db.ref('almalik_app/drivers/'+p).set(d); users[p]=d; drivers[p]=d; alert('✅ تم إضافة السايق - دخوله: '+p+' / '+d.pass); render(); }
+function togDr(p){ let v=!drivers[p].active; if(window._db) window._db.ref('almalik_app/drivers/'+p+'/active').set(v); else{drivers[p].active=v;render();} }
+function setStop(v){ if(!me||me.role!=='admin'){alert('للمدير فقط');return;} if(window._db) window._db.ref('almalik_app/settings/stopped').set(v); else{stopped=v;document.getElementById('stopBar').classList.toggle('hidden',!v);} alert(v?'تم الإيقاف ⛔':'تم التشغيل ✅'); }
+function printReport(){ let w=window.open(''); w.document.write('<div dir=rtl><h1>تقرير المالك</h1>'+Object.values(faults).map(f=>f.name+' - '+f.area+' - '+f.status).join('<br>')+'</div>'); w.print(); }
 function render(){
- let fArr=Object.entries(faults).reverse();
- let today=new Date().toLocaleDateString('ar-IQ');
- document.getElementById('cFault').innerText=fArr.length;
- document.getElementById('cDone').innerText=fArr.filter(([_,f])=>f.status==='تم').length;
- document.getElementById('cSub').innerText=Object.keys(subs).length;
- document.getElementById('cUnpaid').innerText=Object.values(subs).filter(s=>!s.paid).length;
- let sf=(document.getElementById('searchFault')?.value||'').toLowerCase();
- let fl=document.getElementById('faultList'); fl.innerHTML='';
- fArr.filter(([_,f])=>(f.name+f.area).toLowerCase().includes(sf)).for
+ let arr=Object.entries(faults).reverse();
+ document.getElementById('c1').innerText=arr.length;
+ document.getElementById('c2').innerText=arr.filter(([_,f])=>f.status==='تم').length;
+ document.getElementById('c3').innerText=Object.keys(subs).length;
+ document.getElementById('c4').innerText=Object.values(subs).filter(s=>!s.paid).length;
+ let q=(document.getElementById('sf')?.value||'').toLowerCase();
+ let html=''; arr.filter(([_,f])=>(f.name+f.area).toLowerCase().includes(q)).forEach(([id,f])=>{ html+=`<div class="item ${f.status==='تم'?'done':f.status==='جاري العمل'?'warn':'bad'}"><b>${f.name} - ${f.area}</b> <span class="badge">${f.status}</span><br><span class="small">${f.type} | ${f.date}</span><br>${f.desc||''}${f.img?`<img src="${f.img}">`:''}<div class="row"><button class="sec" onclick="setF('${id}','جاري العمل')">جاري</button><button onclick="setF('${id}','تم')">تم ✅</button><button class="red" onclick="delF('${id}')">حذف</button></div></div>`;});
+ document.getElementById('faultList').innerHTML=html||'<p class="small">لا يوجد أعطال</p>';
+ document.getElementById('dashList').innerHTML=html.slice(0,2500)||'<p class="small">لا يوجد أعطال</p>';
+ let sq=(document.getElementById('ss')?.value||'').toLowerCase(); let sh='';
+ Object.entries(subs).reverse().filter(([_,s])=>(s.name+s.phone).toLowerCase().includes(sq)).forEach(([id,s])=>{ sh+=`<div class="item ${s.paid?'done':'bad'}"><b>${s.name}</b> - ${s.phone}<br><span class="small">${s.area} | ${s.bill} د.ع</span> <span class="badge">${s.paid?'مدفوع ✅':'غير مدفوع'}</span><button onclick="togPaid('${id}')">تغيير الدفع</button></div>`;});
+ document.getElementById('subList').innerHTML=sh||'<p class="small">لا يوجد مشتركين</p>';
+ let dh=''; Object.entries(drivers).forEach(([p,d])=>{ dh+=`<div class="item"><b>${d.name}</b> - ${p}<br><span class="badge">${d.active?'شغال ✅':'متوقف ⛔'}</span><button class="sec" onclick="togDr('${p}')">إيقاف / تشغيل</button></div>`;});
+ document.getElementById('driverList').innerHTML=dh||'<p class="small">لا يوجد سواق - أضف من فوق</p>';
+}
+render();
+</script>
+</body>
+</html>
